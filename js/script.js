@@ -67,6 +67,17 @@ const displayWords = (words) => {
     const wordParent = document.getElementById('words-container');
     wordParent.innerHTML = '';
 
+    if(words.length == 0){
+        wordParent.innerHTML = `
+         <div class="bangla-font text-center py-4 col-span-full">
+                    <img class='mx-auto mb-2' src='./assets/alert-error.png' alt='' />
+                    <h3 class="text-[#79716B]">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।।</h3>
+                    <h1 class="text-4xl text-[#292524] mt-3 font-medium">নেক্সট Lesson এ যান।</h1>
+                </div>
+        `;
+        return;
+    }
+
     words.forEach(word => {
         const div = document.createElement('div');
         div.innerHTML = `
