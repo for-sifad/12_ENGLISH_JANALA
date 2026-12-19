@@ -5,8 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <!-- favicon -->
+    <link rel="shortcut icon" href="./assets/favicon.png" type="image/x-icon">
 
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -16,81 +21,99 @@
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <!-- DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
 
+    <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <link rel="stylesheet" href="./styles/style.css">
 
     <title>English Janala</title>
 </head>
 
-<body class="bg-white">
+<body class="bg-white font-['Poppins'] text-slate-800 overflow-x-hidden">
 
     <!-- Navbar -->
-    <header class="border-b border-blue-100 bg-slate-50/80">
+    <header class="border-b border-blue-100 bg-slate-50/80 sticky top-0 z-50">
 
-        <nav class="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
 
             <!-- Logo -->
-            <a href="#" class="text-lg font-bold flex items-center gap-1">
+            <a href="#" class="text-base sm:text-lg font-bold flex items-center gap-1 shrink-0">
+
                 <span class="text-sky-500">English</span>
-                <img src="./assets/logo.png" alt="Logo" class="w-7">
-                <span class="bangla-font text-slate-700">জানালা</span>
+
+                <img src="./assets/logo.png" alt="Logo" class="w-6 sm:w-7">
+
+                <span class="font-['Hind_Siliguri'] text-slate-700">জানালা</span>
+
             </a>
 
             <!-- Desktop Navigation -->
-            <div class="hidden md:flex items-center gap-2">
+            <div class="hidden md:flex items-center gap-2 lg:gap-3">
 
                 <a href="#faq"
-                    class="text-xs font-medium border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded hover:bg-indigo-600 hover:text-white transition">
+                    class="text-sm font-medium border border-indigo-200 text-indigo-700 px-3 lg:px-4 py-2 rounded hover:bg-indigo-600 hover:text-white transition">
+
                     <i class="fa-regular fa-circle-question mr-1"></i>
                     FAQ
+
                 </a>
 
                 <a href="#lessons"
-                    class="text-xs font-medium border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded hover:bg-indigo-600 hover:text-white transition">
+                    class="text-sm font-medium border border-indigo-200 text-indigo-700 px-3 lg:px-4 py-2 rounded hover:bg-indigo-600 hover:text-white transition">
+
                     <i class="fa-solid fa-book-open mr-1"></i>
                     Learn
+
                 </a>
 
                 <button
-                    class="text-xs font-medium border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded hover:bg-indigo-600 hover:text-white transition">
+                    class="text-sm font-medium border border-indigo-200 text-indigo-700 px-3 lg:px-4 py-2 rounded hover:bg-indigo-600 hover:text-white transition">
+
                     <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i>
                     Logout
+
                 </button>
 
             </div>
 
             <!-- Mobile Menu Button -->
-            <button id="menu-btn" class="md:hidden text-xl text-indigo-700 p-2" aria-label="Toggle navigation"
-                aria-expanded="false">
+            <button id="menu-btn" class="md:hidden text-xl text-indigo-700 p-2 rounded hover:bg-indigo-50 transition"
+                aria-label="Toggle navigation" aria-expanded="false">
+
                 <i class="fa-solid fa-bars"></i>
+
             </button>
 
         </nav>
 
         <!-- Mobile Navigation -->
-        <div id="mobile-menu" class="hidden md:hidden px-5 pb-4">
+        <div id="mobile-menu" class="hidden md:hidden px-4 sm:px-6 pb-4">
 
             <div class="flex flex-col gap-2">
 
                 <a href="#faq"
-                    class="text-sm font-medium border border-indigo-200 text-indigo-700 px-3 py-2 rounded hover:bg-indigo-600 hover:text-white transition">
+                    class="text-sm font-medium border border-indigo-200 text-indigo-700 px-4 py-3 rounded hover:bg-indigo-600 hover:text-white transition">
+
                     <i class="fa-regular fa-circle-question mr-2"></i>
                     FAQ
+
                 </a>
 
                 <a href="#lessons"
-                    class="text-sm font-medium border border-indigo-200 text-indigo-700 px-3 py-2 rounded hover:bg-indigo-600 hover:text-white transition">
+                    class="text-sm font-medium border border-indigo-200 text-indigo-700 px-4 py-3 rounded hover:bg-indigo-600 hover:text-white transition">
+
                     <i class="fa-solid fa-book-open mr-2"></i>
                     Learn
+
                 </a>
 
                 <button
-                    class="text-sm text-left font-medium border border-indigo-200 text-indigo-700 px-3 py-2 rounded hover:bg-indigo-600 hover:text-white transition">
+                    class="text-sm text-left font-medium border border-indigo-200 text-indigo-700 px-4 py-3 rounded hover:bg-indigo-600 hover:text-white transition">
+
                     <i class="fa-solid fa-arrow-right-from-bracket mr-2"></i>
                     Logout
+
                 </button>
 
             </div>
@@ -99,36 +122,39 @@
 
     </header>
 
+    <!-- Main -->
     <main>
-        <!-- Hero Banner -->
-        <section class="max-w-7xl mx-auto px-5 py-12 md:py-16">
 
-            <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-10">
+        <!-- Hero Banner -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 md:py-16 lg:py-20">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-10 lg:gap-16">
 
                 <!-- Left Content -->
-                <div class="order-2 md:order-1">
+                <div class="order-2 md:order-1 text-center md:text-left">
 
-                    <h1 class="text-2xl md:text-4xl font-bold mb-3">
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
                         <span class="text-sky-500">English</span>
                         is Easy!!
                     </h1>
 
-                    <p class="bangla-font text-sm md:text-md text-gray-700 mb-5 max-w-lg">
+                    <p
+                        class="font-['Hind_Siliguri'] text-base sm:text-lg text-gray-700 mb-6 max-w-lg mx-auto md:mx-0 leading-relaxed">
                         আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা আপনার দক্ষতা বাড়াতে চান,
                         আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ
                     </p>
 
                     <!-- Login Form -->
-                    <form class="flex flex-col gap-3 max-w-sm">
+                    <form class="flex flex-col gap-3 w-full max-w-sm mx-auto md:mx-0">
 
                         <input type="text" placeholder="আপনার নাম লিখুন"
-                            class="w-full border border-gray-200 rounded-sm px-3 py-2 text-xs outline-none focus:border-sky-500">
+                            class="font-['Hind_Siliguri'] w-full border border-gray-200 rounded px-4 py-3 text-sm outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-200 transition">
 
                         <input type="password" placeholder="********"
-                            class="w-full border border-gray-200 rounded-sm px-3 py-2 text-xs outline-none focus:border-sky-500">
+                            class="w-full border border-gray-200 rounded px-4 py-3 text-sm outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-200 transition">
 
                         <button type="submit"
-                            class="bg-indigo-700 text-white text-xs font-medium px-5 py-2 rounded-sm w-fit hover:bg-indigo-800 transition">
+                            class="bg-indigo-700 text-white text-sm font-medium px-6 py-3 rounded w-full sm:w-fit hover:bg-indigo-800 transition">
                             Get Started
                         </button>
 
@@ -136,180 +162,271 @@
 
                 </div>
 
-
                 <!-- Right Image -->
                 <div class="order-1 md:order-2 flex justify-center md:justify-end">
 
                     <img src="./assets/hero-student.png" alt="English Learning Student"
-                        class="w-full max-w-md h-auto object-contain">
+                        class="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg h-auto object-contain">
 
                 </div>
 
             </div>
 
         </section>
+
 
         <!-- Vocabularies -->
-        <section class="max-w-7xl mx-auto px-5 py-12 md:py-16">
-            <h1 class="text-center text-2xl md:text-4xl font-bold mb-4 md:mb-7">
+        <section id="lessons" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+
+            <h2 class="text-center text-2xl sm:text-3xl md:text-4xl font-bold mb-6 md:mb-8">
                 <span class="text-sky-500">Let's</span>
                 Learn Vocabularies
-            </h1>
-            <div id="btn-container" class="flex justify-center flex-wrap gap-4"></div>
+            </h2>
+
+            <div id="btn-container" class="flex justify-center items-center flex-wrap gap-3 sm:gap-4">
+            </div>
+
         </section>
 
-        <!-- search -->
-        <div class="join flex justify-center items-center -mt-10 mb-10">
-            <div>
-                <label class="input validator join-item">
-                    <input id="search-input" type="email" placeholder="Search Vocabularies" required />
-                </label>
-            </div>
-            <button id="search-btn" class="btn btn-primary join-item">Search</button>
-        </div>
 
-        <!-- spinner -->
-        <section id="spinner" class="mx-auto w-fit -mt-6 mb-10 hidden">
+        <!-- Search -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+
+            <div
+                class="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-2 w-full max-w-xl mx-auto">
+
+                <input id="search-input" type="text" placeholder="Search Vocabularies"
+                    class="input input-bordered w-full text-sm">
+
+                <button id="search-btn" class="btn btn-primary w-full sm:w-auto shrink-0">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Spinner -->
+        <section id="spinner" class="mx-auto w-fit mb-10 hidden">
+
             <span class="loading loading-bars loading-xl"></span>
+
         </section>
 
-        <!-- word lessions -->
-        <section class="max-w-[60rem] mx-auto px-5 py-12 md:py-16">
-            <div id="words-container" class="bg-slate-50 -mt-20 grid grid-cols-3 gap-6 p-[1.5rem]">
-                <div class="bangla-font text-center py-4 col-span-full">
-                    <h3 class="text-[#79716B]">আপনি এখনো কোন Lesson Select করেন নি।</h3>
-                    <h1 class="text-4xl text-[#292524] mt-3 font-medium">একটি Lesson Select করুন।</h1>
+
+        <!-- Word Lessons -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+            <div id="words-container"
+                class="bg-slate-50 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 p-4 sm:p-6 md:p-8 rounded-lg">
+
+                <div class="bangla-font text-center py-8 sm:py-10 col-span-full">
+
+                    <h3 class="text-base sm:text-lg text-[#79716B]">
+                        আপনি এখনো কোন Lesson Select করেন নি।
+                    </h3>
+
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl text-[#292524] mt-3 font-medium">
+                        একটি Lesson Select করুন।
+                    </h2>
+
                 </div>
+
             </div>
+
         </section>
+
 
         <!-- Vocabulary Details Modal -->
         <dialog id="detail_modal" class="modal modal-bottom sm:modal-middle">
         </dialog>
 
-        <!-- FAQ Section -->
-        <section id="faq" class="max-w-7xl mx-auto px-5 py-16 md:py-20">
 
-            <h2 class="text-center text-2xl md:text-3xl font-bold mb-8">
-                <span class="text-sky-500">Frequently</span> Asked Questions
+        <!-- FAQ Section -->
+        <section id="faq" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 md:py-20">
+
+            <h2 class="text-center text-2xl sm:text-3xl font-bold mb-8 sm:mb-10">
+                <span class="text-sky-500">Frequently</span>
+                Asked Questions
             </h2>
 
-            <div class="flex flex-col gap-3">
+            <div class="flex flex-col gap-3 sm:gap-4">
 
-                <details class="bg-slate-50 px-4 py-4 rounded-sm" open>
+                <!-- FAQ 1 -->
+                <details class="group bg-slate-50 hover:bg-slate-100 px-4 sm:px-5 py-4 rounded-md transition" open>
+
                     <summary
-                        class="flex justify-between items-center gap-3 cursor-pointer list-none text-sm md:text-base font-medium">
-                        1. How can I start learning English on this website?
-                        <i class="fa-solid fa-minus text-xs shrink-0"></i>
+                        class="flex justify-between items-center gap-4 cursor-pointer list-none text-sm sm:text-base font-medium">
+
+                        <span>1. How can I start learning English on this website?</span>
+
+                        <span class="shrink-0">
+                            <i class="fa-solid fa-plus text-xs group-open:hidden"></i>
+                            <i class="fa-solid fa-minus text-xs hidden group-open:inline-block"></i>
+                        </span>
+
                     </summary>
-                    <p class="text-xs md:text-sm text-gray-500 mt-3 leading-relaxed">
+
+                    <p class="text-sm sm:text-base text-gray-500 mt-3 leading-relaxed">
                         You can start by exploring our beginner lessons, interactive exercises, and quizzes. We also
                         offer structured courses to guide you step by step.
                     </p>
+
                 </details>
 
-                <details class="bg-slate-50 px-4 py-4 rounded-sm">
+
+                <!-- FAQ 2 -->
+                <details class="group bg-slate-50 hover:bg-slate-100 px-4 sm:px-5 py-4 rounded-md transition">
+
                     <summary
-                        class="flex justify-between items-center gap-3 cursor-pointer list-none text-sm md:text-base font-medium">
-                        2. Is this website free to use?
-                        <i class="fa-solid fa-plus text-xs shrink-0"></i>
+                        class="flex justify-between items-center gap-4 cursor-pointer list-none text-sm sm:text-base font-medium">
+
+                        <span>2. Is this website free to use?</span>
+
+                        <span class="shrink-0">
+                            <i class="fa-solid fa-plus text-xs group-open:hidden"></i>
+                            <i class="fa-solid fa-minus text-xs hidden group-open:inline-block"></i>
+                        </span>
+
                     </summary>
-                    <p class="text-xs md:text-sm text-gray-500 mt-3 leading-relaxed">
+
+                    <p class="text-sm sm:text-base text-gray-500 mt-3 leading-relaxed">
                         Yes! You can access our English learning lessons and vocabulary resources for free.
                     </p>
+
                 </details>
 
-                <details class="bg-slate-50 px-4 py-4 rounded-sm">
+
+                <!-- FAQ 3 -->
+                <details class="group bg-slate-50 hover:bg-slate-100 px-4 sm:px-5 py-4 rounded-md transition">
+
                     <summary
-                        class="flex justify-between items-center gap-3 cursor-pointer list-none text-sm md:text-base font-medium">
-                        3. Do I need to create an account?
-                        <i class="fa-solid fa-plus text-xs shrink-0"></i>
+                        class="flex justify-between items-center gap-4 cursor-pointer list-none text-sm sm:text-base font-medium">
+
+                        <span>3. Do I need to create an account?</span>
+
+                        <span class="shrink-0">
+                            <i class="fa-solid fa-plus text-xs group-open:hidden"></i>
+                            <i class="fa-solid fa-minus text-xs hidden group-open:inline-block"></i>
+                        </span>
+
                     </summary>
-                    <p class="text-xs md:text-sm text-gray-500 mt-3 leading-relaxed">
+
+                    <p class="text-sm sm:text-base text-gray-500 mt-3 leading-relaxed">
                         Yes, you need to create an account to access the learning features of our website.
                     </p>
+
                 </details>
 
-                <details class="bg-slate-50 px-4 py-4 rounded-sm">
+
+                <!-- FAQ 4 -->
+                <details class="group bg-slate-50 hover:bg-slate-100 px-4 sm:px-5 py-4 rounded-md transition">
+
                     <summary
-                        class="flex justify-between items-center gap-3 cursor-pointer list-none text-sm md:text-base font-medium">
-                        4. How can I build my English vocabulary?
-                        <i class="fa-solid fa-plus text-xs shrink-0"></i>
+                        class="flex justify-between items-center gap-4 cursor-pointer list-none text-sm sm:text-base font-medium">
+
+                        <span>4. How can I build my English vocabulary?</span>
+
+                        <span class="shrink-0">
+                            <i class="fa-solid fa-plus text-xs group-open:hidden"></i>
+                            <i class="fa-solid fa-minus text-xs hidden group-open:inline-block"></i>
+                        </span>
+
                     </summary>
-                    <p class="text-xs md:text-sm text-gray-500 mt-3 leading-relaxed">
+
+                    <p class="text-sm sm:text-base text-gray-500 mt-3 leading-relaxed">
                         You can improve your vocabulary by exploring daily vocabulary lessons, learning new words, and
                         practicing regularly.
                     </p>
+
                 </details>
 
-                <details class="bg-slate-50 px-4 py-4 rounded-sm">
+
+                <!-- FAQ 5 -->
+                <details class="group bg-slate-50 hover:bg-slate-100 px-4 sm:px-5 py-4 rounded-md transition">
+
                     <summary
-                        class="flex justify-between items-center gap-3 cursor-pointer list-none text-sm md:text-base font-medium">
-                        5. Do you offer certificates for completed courses?
-                        <i class="fa-solid fa-plus text-xs shrink-0"></i>
+                        class="flex justify-between items-center gap-4 cursor-pointer list-none text-sm sm:text-base font-medium">
+
+                        <span>5. Do you offer certificates for completed courses?</span>
+
+                        <span class="shrink-0">
+                            <i class="fa-solid fa-plus text-xs group-open:hidden"></i>
+                            <i class="fa-solid fa-minus text-xs hidden group-open:inline-block"></i>
+                        </span>
+
                     </summary>
-                    <p class="text-xs md:text-sm text-gray-500 mt-3 leading-relaxed">
+
+                    <p class="text-sm sm:text-base text-gray-500 mt-3 leading-relaxed">
                         Currently, we focus on providing interactive lessons and learning resources to help you improve
                         your English skills.
                     </p>
+
                 </details>
 
             </div>
 
         </section>
 
-        <!-- Footer -->
-        <footer class="border-t border-slate-200">
+    </main>
 
-            <div class="max-w-7xl mx-auto px-5 py-10 md:py-12">
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white">
 
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
 
-                    <!-- Left Content -->
-                    <div>
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-8 sm:gap-6">
 
-                        <a href="#" class="flex items-center gap-1.5 text-base md:text-lg font-semibold mb-4">
-                            <span class="text-slate-800">English</span>
-                            <img src="./assets/logo.png" alt="Logo" class="w-7">
-                            <span class="bangla-font text-slate-700">বাংলা</span>
+                <!-- Left Content -->
+                <div class="w-full sm:w-auto">
+
+                    <a href="#" class="flex items-center gap-1.5 text-base sm:text-lg font-semibold mb-4">
+
+                        <span class="text-slate-800">English</span>
+
+                        <img src="./assets/logo.png" alt="Logo" class="w-7">
+
+                        <span class="bangla-font text-slate-700">বাংলা</span>
+
+                    </a>
+
+                    <h3 class="bangla-font text-base sm:text-lg font-semibold text-slate-800 mb-2">
+                        প্রতিদিন শিখুন নতুন
+                    </h3>
+
+                    <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                        Providing Ed-Tech Applications since 2025
+                    </p>
+
+                </div>
+
+
+                <!-- Right Content -->
+                <div class="w-full sm:w-auto">
+
+                    <h4 class="text-xs sm:text-sm font-medium text-slate-600 uppercase mb-3">
+                        FOLLOW US
+                    </h4>
+
+                    <div class="flex items-center gap-4 text-xl">
+
+                        <a href="#" aria-label="Facebook" class="text-slate-800 hover:text-blue-600 transition">
+                            <i class="fa-brands fa-facebook"></i>
                         </a>
 
-                        <h3 class="bangla-font text-base md:text-lg font-semibold text-slate-800 mb-2">
-                            প্রতিদিন শিখুন নতুন
-                        </h3>
+                        <a href="#" aria-label="YouTube" class="text-slate-800 hover:text-red-600 transition">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
 
-                        <p class="text-xs md:text-sm text-slate-500">
-                            Providing Ed-Tech Applications since 2025
-                        </p>
+                        <a href="#" aria-label="Instagram" class="text-slate-800 hover:text-pink-600 transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
 
-                    </div>
-
-                    <!-- Right Content -->
-                    <div>
-
-                        <h4 class="text-xs font-medium text-slate-600 uppercase mb-3">
-                            FOLLOW US
-                        </h4>
-
-                        <div class="flex items-center gap-4 text-lg md:text-xl">
-
-                            <a href="#" aria-label="Facebook" class="text-slate-800 hover:text-blue-600 transition">
-                                <i class="fa-brands fa-facebook"></i>
-                            </a>
-
-                            <a href="#" aria-label="YouTube" class="text-slate-800 hover:text-red-600 transition">
-                                <i class="fa-brands fa-youtube"></i>
-                            </a>
-
-                            <a href="#" aria-label="Instagram" class="text-slate-800 hover:text-pink-600 transition">
-                                <i class="fa-brands fa-instagram"></i>
-                            </a>
-
-                            <a href="#" aria-label="GitHub" class="text-slate-800 hover:text-gray-500 transition">
-                                <i class="fa-brands fa-github"></i>
-                            </a>
-
-                        </div>
+                        <a href="#" aria-label="GitHub" class="text-slate-800 hover:text-gray-500 transition">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
 
                     </div>
 
@@ -317,11 +434,15 @@
 
             </div>
 
-        </footer>
-    </main>
+        </div>
 
+    </footer>
+
+
+    <!-- JavaScript -->
     <script src="./js/script.js"></script>
 
 </body>
 
 </html>
+```
