@@ -44,8 +44,8 @@ const displayLessions = (lessions) => {
     lessions.forEach(lession => {
         const lessionBtn = document.createElement('button');
         lessionBtn.innerHTML = `
-           <a onclick='loadWords(${lession.level_no})' href="#lessons"
-                    class="text-xs font-medium border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded hover:bg-indigo-600 hover:text-white transition">
+           <a id='lession-btn-${lession.level_no}' onclick='loadWords(${lession.level_no})' href="#lessons"
+                    class="lession-btn text-xs font-medium border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded hover:bg-indigo-600 hover:text-white transition">
                     <i class="fa-solid fa-book-open mr-1"></i>
                     Lession - ${lession.level_no}
            </a>
@@ -60,14 +60,20 @@ const loadWords = (id) => {
 
     fetch(url)
         .then((res) => res.json())
-        .then((data) => displayWords(data.data))
+        .then((data) => {
+            removeActiveClass();
+            const activeBtn = document.getElementById(`lession-btn-${id}`);
+            activeBtn.classList.add('active');
+
+            displayWords(data.data)
+        })
 };
 
 const displayWords = (words) => {
     const wordParent = document.getElementById('words-container');
     wordParent.innerHTML = '';
 
-    if(words.length == 0){
+    if (words.length == 0) {
         wordParent.innerHTML = `
          <div class="bangla-font text-center py-4 col-span-full">
                     <img class='mx-auto mb-2' src='./assets/alert-error.png' alt='' />
@@ -84,7 +90,7 @@ const displayWords = (words) => {
           <div class="w-72 bg-white rounded-xl shadow-sm p-5 flex flex-col items-center">
 
         <h2 class="text-xl font-bold text-gray-900 mb-1">
-            ${word.word? word.word : 'শব্দ পাওয়া যায় নি।'}
+            ${word.word ? word.word : 'শব্দ পাওয়া যায় নি।'}
         </h2>
 
         <p class="text-xs text-gray-500 font-medium">
@@ -93,7 +99,7 @@ const displayWords = (words) => {
 
         <!-- Bengali Meaning -->
         <p class="bangla-font text-lg font-semibold text-gray-800 mt-3">
-            "${word.meaning? word.meaning : 'অর্থ পাওয়া যায় নি।'} / ${word.pronunciation ? word.pronunciation : 'উচ্চারণ পাওয়া যায় নি।'}"
+            "${word.meaning ? word.meaning : 'অর্থ পাওয়া যায় নি।'} / ${word.pronunciation ? word.pronunciation : 'উচ্চারণ পাওয়া যায় নি।'}"
         </p>
 
         <!-- Action Buttons -->
@@ -113,6 +119,14 @@ const displayWords = (words) => {
         `;
 
         wordParent.appendChild(div);
+    });
+};
+
+const removeActiveClass = () => {
+    const activeBtns = document.querySelectorAll('.lession-btn');
+
+    activeBtns.forEach(btn => {
+        btn.classList.remove('active');
     });
 };
 
