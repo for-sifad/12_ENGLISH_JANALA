@@ -30,6 +30,21 @@ menuLinks.forEach(function (link) {
 
 });
 
+const createElement = (elems) => {
+const element = elems.map(elem => ` 
+    <span class="px-3 py-2 bg-sky-50 border border-sky-100 rounded-md text-sm text-gray-700">
+    ${elem}
+    </span>
+    `);
+
+    if(elems.length > 0){
+        return element.join(' ');
+    }
+    else{
+        return 'কোনো শব্দ নাই।'}
+
+};
+
 const loadLessions = () => {
     const url = 'https://openapi.programming-hero.com/api/levels/all';
 
@@ -69,6 +84,74 @@ const loadWords = (id) => {
         })
 };
 
+const loadWordDetail = async (id) => {
+    const url = `https://openapi.programming-hero.com/api/word/${id}`;
+
+    const res = await fetch(url);
+    const detail = await res.json();
+    displayWordDetails(detail.data);
+};
+
+const displayWordDetails= (detail) => {
+const modal = document.getElementById('detail_modal');
+
+    modal.innerHTML = `
+  <div class="modal-box bg-white rounded-xl p-5">
+
+        <!-- Word & Pronunciation -->
+        <h3 class="text-2xl font-bold text-gray-900">
+            ${detail.word} <span class="text-xl">(<i class="fa-solid fa-microphone-lines"></i> : ${detail.pronunciation})</span>
+        </h3>
+
+        <!-- Meaning -->
+        <div class="mt-5">
+            <h4 class="text-base font-bold text-gray-900">
+                Meaning
+            </h4>
+
+            <p class="text-base text-gray-700 mt-2">
+                ${detail.meaning}
+            </p>
+        </div>
+
+        <!-- Example -->
+        <div class="mt-6">
+            <h4 class="text-base font-bold text-gray-900">
+                Example
+            </h4>
+
+            <p class="text-base text-gray-600 mt-2 leading-relaxed">
+                ${detail.sentence}
+            </p>
+        </div>
+
+        <!-- Synonyms -->
+        <div class="mt-6">
+            <h4 class="text-base font-medium text-gray-900">
+                সমার্থক শব্দ গুলো
+            </h4>
+
+            <div class="flex flex-wrap gap-3 mt-3">
+            ${createElement(detail.synonyms)}
+            </div>
+        </div>
+
+        <!-- Close Button -->
+        <div class="modal-action mt-6">
+            <form method="dialog">
+                <button class="btn btn-sm bg-sky-50 hover:bg-sky-100 border-none text-gray-700">
+                    Close
+                </button>
+            </form>
+        </div>
+
+    </div>
+`;
+
+modal.showModal()
+
+};
+
 const displayWords = (words) => {
     const wordParent = document.getElementById('words-container');
     wordParent.innerHTML = '';
@@ -105,7 +188,7 @@ const displayWords = (words) => {
         <!-- Action Buttons -->
         <div class="w-full flex items-center justify-between mt-6">
 
-        <button class="w-9 h-9 bg-sky-50 hover:bg-sky-100 text-slate-700 rounded-md flex items-center justify-center transition">
+        <button onclick='loadWordDetail(${word.id})' class="w-9 h-9 bg-sky-50 hover:bg-sky-100 text-slate-700 rounded-md flex items-center justify-center transition">
             <i class="fa-solid fa-circle-info text-sm"></i>
         </button>
 
