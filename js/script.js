@@ -81,7 +81,7 @@ const displayWords = (words) => {
         </p>
 
         <!-- Bengali Meaning -->
-        <p class="text-lg font-semibold text-gray-800 mt-3">
+        <p class="bangla-font text-lg font-semibold text-gray-800 mt-3">
             "${word.meaning} / ${word.pronunciation}"
         </p>
 
@@ -106,4 +106,3 @@ const displayWords = (words) => {
 };
 
 loadLessions();
-loadWords();
