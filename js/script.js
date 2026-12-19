@@ -30,18 +30,30 @@ menuLinks.forEach(function (link) {
 
 });
 
+const spinner = (status) => {
+    if (status) {
+        document.getElementById('spinner').classList.remove('hidden');
+        document.getElementById('words-container').classList.add('hidden')
+    }
+    else {
+        document.getElementById('spinner').classList.add('hidden');
+        document.getElementById('words-container').classList.remove('hidden')
+    };
+};
+
 const createElement = (elems) => {
-const element = elems.map(elem => ` 
+    const element = elems.map(elem => ` 
     <span class="px-3 py-2 bg-sky-50 border border-sky-100 rounded-md text-sm text-gray-700">
     ${elem}
     </span>
     `);
 
-    if(elems.length > 0){
+    if (elems.length > 0) {
         return element.join(' ');
     }
-    else{
-        return 'কোনো শব্দ নাই।'}
+    else {
+        return 'কোনো শব্দ নাই।'
+    }
 
 };
 
@@ -71,6 +83,7 @@ const displayLessions = (lessions) => {
 };
 
 const loadWords = (id) => {
+    spinner(true);
     const url = `https://openapi.programming-hero.com/api/level/${id}`;
 
     fetch(url)
@@ -92,8 +105,8 @@ const loadWordDetail = async (id) => {
     displayWordDetails(detail.data);
 };
 
-const displayWordDetails= (detail) => {
-const modal = document.getElementById('detail_modal');
+const displayWordDetails = (detail) => {
+    const modal = document.getElementById('detail_modal');
 
     modal.innerHTML = `
   <div class="modal-box bg-white rounded-xl p-5">
@@ -148,7 +161,7 @@ const modal = document.getElementById('detail_modal');
     </div>
 `;
 
-modal.showModal()
+    modal.showModal()
 
 };
 
@@ -164,6 +177,8 @@ const displayWords = (words) => {
                     <h1 class="text-4xl text-[#292524] mt-3 font-medium">নেক্সট Lesson এ যান।</h1>
                 </div>
         `;
+
+        spinner(false);
         return;
     };
 
@@ -203,6 +218,8 @@ const displayWords = (words) => {
 
         wordParent.appendChild(div);
     });
+
+    spinner(false);
 };
 
 const removeActiveClass = () => {
@@ -212,5 +229,20 @@ const removeActiveClass = () => {
         btn.classList.remove('active');
     });
 };
+
+document.getElementById('search-btn')
+    .addEventListener('click', () => {
+        const input = document.getElementById('search-input');
+        const inputValue = input.value;
+        
+
+        const url = 'https://openapi.programming-hero.com/api/words/all';
+
+        fetch(url)
+        .then((res) => res.json())
+        .then((data) => {
+            displayWords(data.data)
+        })
+    });
 
 loadLessions();
