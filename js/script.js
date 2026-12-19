@@ -1,0 +1,109 @@
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+
+menuBtn.addEventListener('click', function () {
+
+    mobileMenu.classList.toggle('hidden');
+
+    const isOpen = !mobileMenu.classList.contains('hidden');
+
+    menuBtn.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+
+    menuBtn.setAttribute('aria-expanded', isOpen);
+
+});
+
+// Close menu after clicking a navigation link
+const menuLinks = mobileMenu.querySelectorAll('a');
+
+menuLinks.forEach(function (link) {
+
+    link.addEventListener('click', function () {
+        mobileMenu.classList.add('hidden');
+
+        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+        menuBtn.setAttribute('aria-expanded', 'false');
+    });
+
+});
+
+const loadLessions = () => {
+    const url = 'https://openapi.programming-hero.com/api/levels/all';
+
+    fetch(url)
+        .then((res) => res.json())
+        .then((data) => displayLessions(data.data))
+};
+
+const displayLessions = (lessions) => {
+    const btnParent = document.getElementById('btn-container');
+
+    lessions.forEach(lession => {
+        const lessionBtn = document.createElement('button');
+        lessionBtn.innerHTML = `
+           <a onclick='loadWords(${lession.level_no})' href="#lessons"
+                    class="text-xs font-medium border border-indigo-200 text-indigo-700 px-3 py-1.5 rounded hover:bg-indigo-600 hover:text-white transition">
+                    <i class="fa-solid fa-book-open mr-1"></i>
+                    Lession - ${lession.level_no}
+           </a>
+        `;
+
+        btnParent.appendChild(lessionBtn);
+    });
+};
+
+const loadWords = (id) => {
+    const url = `https://openapi.programming-hero.com/api/level/${id}`;
+
+    fetch(url)
+        .then((res) => res.json())
+        .then((data) => displayWords(data.data))
+};
+
+const displayWords = (words) => {
+    const wordParent = document.getElementById('words-container');
+    wordParent.innerHTML = '';
+
+    words.forEach(word => {
+        const div = document.createElement('div');
+        div.innerHTML = `
+          <div class="w-72 bg-white rounded-xl shadow-sm p-5 flex flex-col items-center">
+
+        <h2 class="text-xl font-bold text-gray-900 mb-1">
+            ${word.word}
+        </h2>
+
+        <p class="text-xs text-gray-500 font-medium">
+            Meaning / Pronunciation
+        </p>
+
+        <!-- Bengali Meaning -->
+        <p class="text-lg font-semibold text-gray-800 mt-3">
+            "${word.meaning} / ${word.pronunciation}"
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="w-full flex items-center justify-between mt-6">
+
+        <button class="w-9 h-9 bg-sky-50 hover:bg-sky-100 text-slate-700 rounded-md flex items-center justify-center transition">
+            <i class="fa-solid fa-circle-info text-sm"></i>
+        </button>
+
+        <button class="w-9 h-9 bg-sky-50 hover:bg-sky-100 text-slate-700 rounded-md flex items-center justify-center transition">
+            <i class="fa-solid fa-volume-high text-sm"></i>
+        </button>
+
+    </div>
+
+</div>
+        `;
+
+        wordParent.appendChild(div);
+    });
+};
+
+loadLessions();
+loadWords();
