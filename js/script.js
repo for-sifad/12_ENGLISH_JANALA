@@ -30,6 +30,12 @@ menuLinks.forEach(function (link) {
 
 });
 
+function pronounceWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = "en-EN"; // English
+  window.speechSynthesis.speak(utterance);
+};
+
 const spinner = (status) => {
     if (status) {
         document.getElementById('spinner').classList.remove('hidden');
@@ -207,7 +213,7 @@ const displayWords = (words) => {
             <i class="fa-solid fa-circle-info text-sm"></i>
         </button>
 
-        <button class="w-9 h-9 bg-sky-50 hover:bg-sky-100 text-slate-700 rounded-md flex items-center justify-center transition">
+        <button onclick="pronounceWord('${word.word}')" class="w-9 h-9 bg-sky-50 hover:bg-sky-100 text-slate-700 rounded-md flex items-center justify-center transition">
             <i class="fa-solid fa-volume-high text-sm"></i>
         </button>
 
