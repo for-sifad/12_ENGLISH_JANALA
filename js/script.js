@@ -71,12 +71,12 @@ const displayWords = (words) => {
         wordParent.innerHTML = `
          <div class="bangla-font text-center py-4 col-span-full">
                     <img class='mx-auto mb-2' src='./assets/alert-error.png' alt='' />
-                    <h3 class="text-[#79716B]">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।।</h3>
+                    <h3 class="text-[#79716B]">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</h3>
                     <h1 class="text-4xl text-[#292524] mt-3 font-medium">নেক্সট Lesson এ যান।</h1>
                 </div>
         `;
         return;
-    }
+    };
 
     words.forEach(word => {
         const div = document.createElement('div');
@@ -84,7 +84,7 @@ const displayWords = (words) => {
           <div class="w-72 bg-white rounded-xl shadow-sm p-5 flex flex-col items-center">
 
         <h2 class="text-xl font-bold text-gray-900 mb-1">
-            ${word.word}
+            ${word.word? word.word : 'শব্দ পাওয়া যায় নি।'}
         </h2>
 
         <p class="text-xs text-gray-500 font-medium">
@@ -93,7 +93,7 @@ const displayWords = (words) => {
 
         <!-- Bengali Meaning -->
         <p class="bangla-font text-lg font-semibold text-gray-800 mt-3">
-            "${word.meaning} / ${word.pronunciation}"
+            "${word.meaning? word.meaning : 'অর্থ পাওয়া যায় নি।'} / ${word.pronunciation ? word.pronunciation : 'উচ্চারণ পাওয়া যায় নি।'}"
         </p>
 
         <!-- Action Buttons -->
